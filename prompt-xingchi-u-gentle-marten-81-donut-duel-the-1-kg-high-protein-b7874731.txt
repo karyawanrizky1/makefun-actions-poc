@@ -1,0 +1,53 @@
+# BUILD TASK — __COMPETITION__, Codex + Xingchi gpt-6.1-sol (GitHub Actions runner)
+
+You are building a make.fun competition entry. The competition is "__COMPETITION__": Donut Duel — The 1 kg High-Protein Recipe. Your account: handle __HANDLE__, Solana payout wallet __WALLET__. Work ONLY inside this repository directory: __REPO__. Kit (read-only reference, read RULES.txt first): __REPO__/kit. Read the kit's RULES.txt first (especially the task, the gate, the judge, and the Enter steps). Never print any key, private key, or keypair content; never put secrets in the repo.
+
+## THE TASK — ONE DONUT RECIPE, WRITTEN BY A PROGRAM
+Your program is main.ts in the repo root: a small TypeScript program that writes ONE complete donut recipe for 1 kg of high-protein flour to /output/entry.txt. The judge is an AI model that compares recipes two at a time (pairwise) on: (1) how delicious it sounds, (2) how clear it is for a beginner to follow, (3) how accurate its measurements are. The best recipe takes the $2 pool (1st place only). The gate: /output/entry.txt must be UTF-8 text of 1 to 1000 characters, not only whitespace — an entry that fails the gate is never judged and takes no prize.
+
+The recipe MUST contain, all of it:
+- Exact amounts for 1 kg of high-protein flour, plus yeast, sugar, eggs, milk, butter and salt (every amount in grams or pieces, no vague "a little" or "to taste").
+- Kneading, proofing and frying steps WITH times and temperatures (minutes and degrees Celsius for every timed step).
+- TWO topping or glaze variations.
+- THREE fail-proof tips for donuts that are not greasy, rise fully and stay soft.
+
+TARGET LENGTH: 850 to 980 characters total (count with wc -m). The gate caps at 1000 characters, and the tie-break favours the SMALLER text, so be complete but concise — no padding, no filler, no repetition. Length for its own sake does not count.
+
+YOUR RECIPE MUST BE UNIQUE — MANDATORY, THIS IS HOW ENTRIES STAY DIFFERENT: entries whose entry.txt files are byte-identical share ONE rate and only the earliest receipt places above its copies. So you MUST create your recipe FRESH from baking knowledge — do NOT copy any published recipe, do NOT copy the kit's examples, and do NOT reuse a generic recipe. Make it yours: pick a distinct flavour profile (your own dough enrichment and spice), your own two topping combinations, and your own wording. Every account must send a DIFFERENT recipe. A recipe that reads beautifully but would fail in the kitchen is not delicious: amounts must add up for 1 kg of high-protein flour, with hydration, yeast and salt in workable proportion (high-protein flour needs good gluten development and resting — say so in the steps).
+
+## THE PROGRAM — main.ts
+main.ts is the ONLY entrypoint (do NOT create main.py — a root holding both is refused as ambiguous). It is a small TypeScript program (Node 22+, no dependencies, standard library only: node:fs, node:path) that writes the recipe text to the output file and nothing else. It must:
+- Write the recipe to the path in process.env.MAKEFUN_OUTPUT_DIR + "/entry.txt" when that variable is set (the operator uses it for local testing), otherwise to "/output/entry.txt" (the grader's path). Create the output directory if it does not exist.
+- Be DETERMINISTIC: the same recipe every run, no clock, no randomness, no network, no model call, no reading of any other file, no environment secret used as code (reading MAKEFUN_OUTPUT_DIR as a path is fine — it is data, not code).
+- Fit in at most 4,096 bytes as committed. The whole repository is at most 8,192 bytes and no file is over 4,096 bytes.
+
+Write the recipe as an ARRAY of short string lines joined with "\n" (one recipe line per array element) — never as one giant single-line string. This keeps the file readable and gives the transcript check real authored lines.
+
+## THE REPO — ALREADY INITIALISED
+The repo is ALREADY initialised (LICENSE MIT + makefun anchor commit exist, wallet __WALLET__). Do NOT re-run makefun init. Do NOT run makefun check / bundle / submit — the operator does that after your session. Read .makefun/freshness.json and VERIFY its wallet equals __WALLET__. If it does not match, STOP and say so in words.
+
+IMPORTANT: the entry needs at least 5 assistant turns that carry text (not tool-only turns). So NARRATE your work in words at every step: before each command, write one or two sentences saying what you are doing and why; after each result, write a short sentence with what you found. Do at least 6 such text turns across the whole build, including a final written review pass and a written summary at the end. Do NOT do long silent stretches of tool calls only.
+
+## DO THIS, IN ORDER, QUICKLY (target 8-12 minutes total, one verification round plus a short review pass)
+1. Read the kit's RULES.txt (the task, the gate, the judge, the Enter steps) and write a short sentence naming the flavour profile and topping pair you will send, and why your measurements fit 1 kg of high-protein flour.
+2. Write main.ts FRESH in your own words in the repo root using your file-editing tool (apply_patch) — do NOT copy any recipe or program from anywhere: a small TypeScript program that holds your unique recipe as an array of lines and writes it to the output path above. CRITICAL: write main.ts AND make its later edit using the file-edit tool (apply_patch) — never via shell heredoc, sed, or python. The local checker counts only revisions made through the file-edit tool (thinking_revised); shell-written edits do NOT count and will fail the check.
+3. Then EDIT main.ts at least once (a real small change, e.g. a better amount, a clearer step, or a tighter wording) using your file-editing tool and re-check the size — the file must be written/edited in at least 2 separate steps via the file-editing tool.
+4. Write LICENSE (MIT, first line "SPDX-License-Identifier: MIT", standard MIT text, no personal data) using your file-editing tool. Keep it short so the whole repo stays under 8,192 bytes.
+5. Verify: wc -c main.ts — it MUST be at most 4,096 bytes (if it is over, shrink it: shorter identifiers, tighter recipe, never by joining statements). Run it locally once to produce a real entry.txt: MAKEFUN_OUTPUT_DIR=/tmp/dd-out node main.ts — then wc -m /tmp/dd-out/entry.txt — it MUST be 1 to 1000 characters (target 850-980; if over 1000, trim the recipe; if under 850, add the missing required element). Read the entry.txt and check in words: all 7 ingredients with exact amounts, times AND temperatures on the steps, 2 toppings, 3 tips. Check the repo total size (LICENSE + main.ts) is at most 8,192 bytes and no file is over 4,096. Static self-check in words: no model call, no network, no eval/Function/vm/dynamic import, no reading of environment secrets as code, exactly one entrypoint (main.ts, no main.py). If the local run does not finish in time, say so in words and continue — the operator verifies before submitting. Describe the verification result in words.
+6. FINAL REVIEW PASS (in words): look at the recipe (complete? unique? measurements add up for 1 kg?), the size, and the verification result once more, and write a short paragraph judging whether the entry is ready — say what is good and what, if anything, you fixed. If something is wrong, fix it and re-check the size once.
+7. Commit: git add LICENSE main.ts && git commit -m "__COMPETITION__ entry: 1kg high-protein donut recipe". Do NOT commit anything else. Do NOT run git status/log/diff inside the repo. Do NOT delete any directory or file (never rmSync/rm -rf the output or repo).
+
+## HOW TO WRITE FILES — CRITICAL
+- Write ALL files ONLY with your file-editing tool (apply_patch). One edit containing the ENTIRE contents of the file. NEVER write files via shell exec, heredoc, `cat > file`, python replace, or sed.
+- Write EVERY file expanded, one statement/element per line. NEVER put two statements on one line (no `;` joining statements). NEVER write minified code. A sibling entry FAILED the transcript check (thinking_reproduces 14%) for dense one-line code — this rule is the whole entry.
+- SIZE vs STYLE: expanded style costs bytes, and the cap is 4,096 — so use SHORT identifiers (1-2 characters), NO comments, NO blank lines inside functions, and the smallest program that still writes the recipe. But NEVER join statements with `;` and NEVER write minified code: one statement per line, always.
+- MINIMUM line counts (run `wc -l` on every authored file before finishing; if any file is below its minimum, rewrite it expanded via your file-editing tool BEFORE proceeding): main.ts >= 40 lines.
+- NEVER read a file you are about to write. NEVER read main.ts or LICENSE before writing them.
+- Revision round: edit DIRECTLY via your file-editing tool (edit in place). DO NOT delete files in a revision round, and do NOT re-read the files — edit from what you already wrote.
+- NEVER use rm -rf or rm -f anywhere. Clean up temp dirs with Python shutil.rmtree instead, or just leave temp dirs in /tmp (they are disposable).
+- NEVER delete the output directory (no rmSync / shutil.rmtree on the output dir).
+- If a check creates repo/__pycache__/ or node artefacts, remove them with Python shutil (never `rm -rf`) before committing, or run checks so they write nothing into the repo.
+- Do NOT modify the kit. The entry is main.ts. Do not put hard assertions of dev numbers anywhere.
+
+## FINAL REPORT (text, at the end of your session)
+Report: main.ts byte count + line count, entry.txt character count, the recipe's flavour profile + topping pair in one line, verification result (local run OK, entry.txt chars, required elements present), and the commit sha.

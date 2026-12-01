@@ -188,9 +188,10 @@ jobs:
           # to pass this step because `tee` masked the exit code).
           # tiny-checkers-01-run-20261201 ships main.py (Python engine),
           # tiny-spreadsheet-01-run-20261201 ships main.ts only (program/v1,
-          # no entry.png), every other competition so far ships
-          # main.ts + entry.png.
-          if [ "$COMPETITION" = "tiny-checkers-01-run-20261201" ]; then test -f main.py || { echo "ERROR: main.py missing after build"; git status --short | head -20; exit 1; }; elif [ "$COMPETITION" = "tiny-spreadsheet-01-run-20261201" ]; then test -f main.ts || { echo "ERROR: main.ts missing after build"; git status --short | head -20; exit 1; }; else test -f main.ts && test -f entry.png || { echo "ERROR: entry files missing after build (main.ts/entry.png)"; git status --short | head -20; exit 1; }; fi
+          # no entry.png), one-pack-one-seriously-upgraded-7cd10af4
+          # (noodle-bowl) ships main.ts only (program/v1, no entry.png),
+          # every other competition so far ships main.ts + entry.png.
+          if [ "$COMPETITION" = "u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4" ]; then test -f main.ts || { echo "ERROR: main.ts missing after build"; git status --short | head -20; exit 1; }; elif [ "$COMPETITION" = "tiny-checkers-01-run-20261201" ]; then test -f main.py || { echo "ERROR: main.py missing after build"; git status --short | head -20; exit 1; }; elif [ "$COMPETITION" = "tiny-spreadsheet-01-run-20261201" ]; then test -f main.ts || { echo "ERROR: main.ts missing after build"; git status --short | head -20; exit 1; }; else test -f main.ts && test -f entry.png || { echo "ERROR: entry files missing after build (main.ts/entry.png)"; git status --short | head -20; exit 1; }; fi
           echo "--- repo after build ---"
           git log --oneline | head -5
           git status --short | head -20

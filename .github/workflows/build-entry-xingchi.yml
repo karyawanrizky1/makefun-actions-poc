@@ -190,8 +190,12 @@ jobs:
           # tiny-spreadsheet-01-run-20261201 ships main.ts only (program/v1,
           # no entry.png), one-pack-one-seriously-upgraded-7cd10af4
           # (noodle-bowl) ships main.ts only (program/v1, no entry.png),
+          # best-arcade-game-20261201-2000 ships main.ts + game/ + screenshots/
+          # (program/v1 game, no entry.png),
+          # best-gardening-game-20261201-2200 ships main.ts + game/ + screenshots/
+          # (program/v1 game, no entry.png),
           # every other competition so far ships main.ts + entry.png.
-          if [ "$COMPETITION" = "u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4" ]; then test -f main.ts || { echo "ERROR: main.ts missing after build"; git status --short | head -20; exit 1; }; elif [ "$COMPETITION" = "tiny-checkers-01-run-20261201" ]; then test -f main.py || { echo "ERROR: main.py missing after build"; git status --short | head -20; exit 1; }; elif [ "$COMPETITION" = "tiny-spreadsheet-01-run-20261201" ]; then test -f main.ts || { echo "ERROR: main.ts missing after build"; git status --short | head -20; exit 1; }; else test -f main.ts && test -f entry.png || { echo "ERROR: entry files missing after build (main.ts/entry.png)"; git status --short | head -20; exit 1; }; fi
+          if [ "$COMPETITION" = "u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4" ]; then test -f main.ts || { echo "ERROR: main.ts missing after build"; git status --short | head -20; exit 1; }; elif [ "$COMPETITION" = "tiny-checkers-01-run-20261201" ]; then test -f main.py || { echo "ERROR: main.py missing after build"; git status --short | head -20; exit 1; }; elif [ "$COMPETITION" = "tiny-spreadsheet-01-run-20261201" ]; then test -f main.ts || { echo "ERROR: main.ts missing after build"; git status --short | head -20; exit 1; }; elif [ "$COMPETITION" = "best-arcade-game-20261201-2000" ]; then test -f main.ts && test -d game && test -d screenshots || { echo "ERROR: arcade entry files missing after build (main.ts/game/screenshots)"; git status --short | head -20; exit 1; }; elif [ "$COMPETITION" = "best-gardening-game-20261201-2200" ]; then test -f main.ts && test -d game && test -d screenshots || { echo "ERROR: gardening entry files missing after build (main.ts/game/screenshots)"; git status --short | head -20; exit 1; }; else test -f main.ts && test -f entry.png || { echo "ERROR: entry files missing after build (main.ts/entry.png)"; git status --short | head -20; exit 1; }; fi
           echo "--- repo after build ---"
           git log --oneline | head -5
           git status --short | head -20

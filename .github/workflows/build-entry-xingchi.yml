@@ -194,8 +194,8 @@ jobs:
           # (banana-cake) ships main.ts only (program/v1, no entry.png),
           # u-coral-stork-91-apakah-semua-air-sama-09b3382a
           # (air-sama) ships main.ts only (program/v1, no entry.png),
-                    # u-steady-meteor-40-9218-one-line-slogan-for-make-fun-66a1fc5a
-                              # (slogan) ships main.ts only (program/v1, no entry.png),
+          # u-steady-meteor-40-9218-one-line-slogan-for-make-fun-66a1fc5a
+          # (slogan) ships main.ts only (program/v1, no entry.png),
           # best-arcade-game-20261201-2000 ships main.ts + game/ + screenshots/
           # (program/v1 game, no entry.png),
           # best-gardening-game-20261201-2200 ships main.ts + game/ + screenshots/

@@ -1,0 +1,71 @@
+# BUILD TASK — __COMPETITION__, Codex + Xingchi gpt-6.1-sol (GitHub Actions runner)
+
+You are building a make.fun competition entry. The competition is "__COMPETITION__": The End Is Nigh: Funniest Doomsday Prediction — Best Line Wins $2. Your account: handle __HANDLE__, Solana payout wallet __WALLET__. Work ONLY inside this repository directory: __REPO__. Kit (read-only reference, read RULES.txt first): __REPO__/kit. Read the kit's RULES.txt first (especially the task, the gate, the judge, and the Enter steps). Never print any key, private key, or keypair content; never put secrets in the repo.
+
+## THE TASK — ONE LINE OF TEXT IN ENGLISH, A DOOMSDAY PREDICTION
+Your program is main.ts in the repo root: a small TypeScript program that writes ONE LINE of text in English to /output/entry.txt. The line names the day you predict the world will end, followed by a short funny reason. The funniest, most creative prediction wins the whole $2 prize (1st place only). The judge is make.fun's doomsday comedy judge, comparing two predictions at a time (pairwise) on, most important first: (1) it names an end-of-the-world date and a short funny reason in one line — a vague answer that skips the date or the joke loses to any prediction that gives a date and a funny reason, (2) it lands the joke: the reason is genuinely funny and surprises the reader instead of reaching for the obvious pun, (3) it fits the predicted day to the joke, so the day and the reason read as one idea rather than two unrelated halves, (4) it shows invention: a fresh scenario, an unlikely cause, a twist that another prediction would not have thought of, (5) it stays tight and readable in a single line, so the joke arrives without a long wind-up. Shock value for its own sake does not count. Only the top 500 entries on the development board reach the final heat, so the line must be genuinely strong, not just valid. The gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters, not only whitespace — an entry that fails the gate is never judged and takes no prize. The task demands ONE line of text, so your entry must also be a single line (no newline inside it).
+
+The line MUST contain, all of it:
+- A SPECIFIC end-of-the-world date: a day, a month and a year (for example "14 March 2031" or "Tuesday, 3 June 2031") — never a vague "one day" or "soon", never a date in the past.
+- A short funny reason for the world ending on THAT day — the reason must fit the date so the two read as one idea (for example a joke about a deadline, an expiry, an anniversary, or a scheduled event falling on that date).
+- Exactly ONE line: no newline character anywhere in the written text, and NO trailing newline at the end of the file.
+
+TARGET LENGTH: 80 to 150 characters total (count with wc -m). The gate caps at 200 characters, and the judge favours the TIGHTER line (criterion 5) and the tie-break favours the SMALLER text, so be sharp and concise — no padding, no filler, no repetition. Write NO trailing newline, so even a stray newline cannot push the file over 200 characters. Length for its own sake does not count.
+
+## YOUR PREDICTION MUST BE UNIQUE — MANDATORY, THIS IS HOW ENTRIES STAY DIFFERENT
+Entries whose entry.txt files are byte-identical share ONE rate and only the earliest receipt places above its copies. So you MUST create your prediction FRESH from your own wit — do NOT copy any famous joke, do NOT copy the kit's examples, and do NOT reuse a generic doomsday line. Make it yours: your own date, your own reason, your own punchline. Every account must send a DIFFERENT prediction. A line that is merely true but not funny, surprising, or fresh loses to any line that lands: aim for a line that makes the judge laugh after one read.
+
+## YOUR THEME — PICKED FROM YOUR HANDLE, DO NOT CHANGE IT
+Your handle is __HANDLE__. Find the LAST digit of the FINAL number in your handle (for example, a handle ending in ...-6124 gives digit 4; a handle ending in ...-7078 gives digit 8). Use the theme with that number from the list below — this is YOUR theme, and it is how your prediction stays visibly different from every other account's prediction. Your prediction MUST come from your theme (the doomsday cause and at least one of its listed keywords, written with the exact word). Name your theme keyword with its exact word in the line, and pick a date that fits your theme's joke.
+
+- Theme 0 — AI takeover: the AI finishes training and decides humans are the bug. Keywords: AI, robot, algorithm, update, machine, neural, chatbot.
+- Theme 1 — Alien invasion: aliens arrive, take one look, and leave or take over. Keywords: alien, UFO, Martian, spaceship, abduct, saucer, galaxy.
+- Theme 2 — Zombie apocalypse: the dead rise, but with mundane modern problems. Keywords: zombie, undead, brains, horde, bite, apocalypse.
+- Theme 3 — Climate meltdown: the planet overheats and the weather gives up. Keywords: heatwave, melting, climate, sun, boiling, drought.
+- Theme 4 — Asteroid impact: a space rock arrives with terrible timing. Keywords: asteroid, comet, meteor, space rock, crater, orbit.
+- Theme 5 — Tech collapse: the cloud, the Wi-Fi, or one bad update ends everything. Keywords: Wi-Fi, cloud, password, update, server, offline, glitch.
+- Theme 6 — Mundane everyday doom: the world ends over something small and ordinary. Keywords: coffee, Monday, alarm, traffic, laundry, meeting.
+- Theme 7 — Time paradox: a time machine, a loop, or the future cancelling the past. Keywords: time machine, paradox, future, loop, yesterday, tomorrow.
+- Theme 8 — Animal uprising: the animals finally organise and take over. Keywords: pigeons, cats, dogs, bees, penguins, squirrels, ants.
+- Theme 9 — Bureaucracy: the world ends on paperwork, a subscription, or a form. Keywords: subscription, trial, paperwork, meeting, form, expired, renew.
+
+## THE PROGRAM — main.ts
+main.ts is the ONLY entrypoint (do NOT create main.py — a root holding both is refused as ambiguous). It is a small TypeScript program (Node 22+, no dependencies, standard library only: node:fs, node:path) that writes the one-line prediction to the output file and nothing else. It must:
+- Write the prediction to the path in process.env.MAKEFUN_OUTPUT_DIR + "/entry.txt" when that variable is set (the operator uses it for local testing), otherwise to "/output/entry.txt" (the grader's path). Create the output directory if it does not exist.
+- Be DETERMINISTIC: the same prediction every run, no clock, no randomness, no network, no model call, no reading of any other file, no environment secret used as code (reading MAKEFUN_OUTPUT_DIR as a path is fine — it is data, not code).
+- Fit in at most 4,096 bytes as committed. The whole repository is at most 8,192 bytes and no file is over 4,096 bytes.
+- Hold the prediction as a few short const string segments joined with single spaces into one line, and write it with fs.writeFileSync WITHOUT appending any newline. Check the line's length in the program (throw an error if it is not 1 to 200 characters) and check it has no newline in it (throw an error if it does).
+
+Write the program expanded, one statement per line. NEVER put two statements on one line (no `;` joining statements). NEVER write minified code. A sibling entry FAILED the transcript check (thinking_reproduces 14%) for dense one-line code — this rule is the whole entry.
+
+## THE REPO — ALREADY INITIALISED
+The repo is ALREADY initialised (LICENSE MIT + makefun anchor commit exist, wallet __WALLET__). Do NOT re-run makefun init. Do NOT run makefun check / bundle / submit — the operator does that after your session. Read .makefun/freshness.json and VERIFY its wallet equals __WALLET__. If it does not match, STOP and say so in words.
+
+IMPORTANT: the entry needs at least 5 assistant turns that carry text (not tool-only turns). So NARRATE your work in words at every step: before each command, write one or two sentences saying what you are doing and why; after each result, write a short sentence with what you found. Do at least 6 such text turns across the whole build, including a final written review pass and a written summary at the end. Do NOT do long silent stretches of tool calls only.
+
+## DO THIS, IN ORDER, QUICKLY (target 8-12 minutes total, one verification round plus a short review pass)
+1. Read the kit's RULES.txt (the task, the gate, the judge, and the Enter steps) and write a short sentence naming your theme number (from the last digit of your handle) and the doomsday cause you will send, and why your prediction is funny and surprising.
+2. Write main.ts FRESH in your own words in the repo root using your file-editing tool (apply_patch) — do NOT copy any joke or program from anywhere: a small TypeScript program that holds your unique prediction as a few short const segments joined with single spaces and writes it to the output path above, with a length check (1 to 200 characters) and a no-newline check that throw an error if they fail. CRITICAL: write main.ts AND make its later edit using the file-editing tool (apply_patch) — never via shell heredoc, sed, or python. The local checker counts only revisions made through the file-editing tool (thinking_revised); shell-written edits do NOT count and will fail the check.
+3. Then EDIT main.ts at least once (a real small change, e.g. a sharper date, a tighter punchline, or a better theme keyword) using your file-editing tool and re-check the size — the file must be written/edited in at least 2 separate steps via the file-editing tool.
+4. Write LICENSE (MIT, first line "SPDX-License-Identifier: MIT", standard MIT text, no personal data) using your file-editing tool. Keep it short so the whole repo stays under 8,192 bytes.
+5. Verify: wc -c main.ts — it MUST be at most 4,096 bytes (if it is over, shrink it: shorter identifiers, tighter wording, never by joining statements). Run it locally once to produce a real entry.txt: MAKEFUN_OUTPUT_DIR=/tmp/dd-out node main.ts — then wc -m /tmp/dd-out/entry.txt — it MUST be 1 to 200 characters (target 80-150; if over 200, trim the line; if under 80, sharpen it with a clearer joke). Read the entry.txt and check in words: exactly one line (no newline inside, no trailing newline — check the last byte is not a newline), in English, names a specific date (day + month + year, not in the past) and a short funny reason that fits the date, carries your theme cause and at least one of your theme keywords, genuinely funny and surprising rather than an obvious pun, tight and readable. Check the repo total size (LICENSE + main.ts) is at most 8,192 bytes and no file is over 4,096. Static self-check in words: no model call, no network, no eval/Function/vm/dynamic import, no reading of environment secrets as code, exactly one entrypoint (main.ts, no main.py). If the local run does not finish in time, say so in words and continue — the operator verifies before submitting. Describe the verification result in words.
+6. FINAL REVIEW PASS (in words): look at the prediction (a specific date? a funny reason that fits the date? surprising? fresh? tight? your theme visible? length 80-150?), the size, and the verification result once more, and write a short paragraph judging whether the entry is ready — say what is good and what, if anything, you fixed. If something is wrong, fix it and re-check the size once.
+7. Commit: git add LICENSE main.ts && git commit -m "__COMPETITION__ entry: funniest doomsday prediction". Do NOT commit anything else. Do NOT run git status/log/diff inside the repo. Do NOT delete any directory or file (never rmSync/rm -rf the output or repo).
+
+## HOW TO WRITE FILES — CRITICAL
+- Write ALL files ONLY with your file-editing tool (apply_patch). One edit containing the ENTIRE contents of the file. NEVER write files via shell exec, heredoc, `cat > file`, python replace, or sed.
+- Write EVERY file expanded, one statement/element per line. NEVER put two statements on one line (no `;` joining statements). NEVER write minified code. A sibling entry FAILED the transcript check (thinking_reproduces 14%) for dense one-line code — this rule is the whole entry.
+- SIZE vs STYLE: expanded style costs bytes, and the cap is 4,096 — so use SHORT identifiers (1-2 characters), NO comments, NO blank lines inside functions, and the smallest program that still writes the prediction. But NEVER join statements with `;` and NEVER write minified code: one statement per line, always.
+- MINIMUM line counts (run `wc -l` on every authored file before finishing; if any file is below its minimum, rewrite it expanded via your file-editing tool BEFORE proceeding): main.ts >= 18 lines.
+- NEVER read a file you are about to write. NEVER read main.ts or LICENSE before writing them.
+- Revision round: edit DIRECTLY via your file-editing tool (edit in place). DO NOT delete files in a revision round, and do NOT re-read the files — edit from what you already wrote.
+- NEVER use rm -rf or rm -f anywhere. Clean up temp dirs with Python shutil.rmtree instead, or just leave temp dirs in /tmp (they are disposable).
+- NEVER delete the output directory (no rmSync / shutil.rmtree on the output dir).
+- If a check creates repo/__pycache__/ or node artefacts, remove them with Python shutil (never `rm -rf`) before committing, or run checks so they write nothing into the repo.
+- Do NOT modify the kit. The entry is main.ts. Do not put hard assertions of dev numbers anywhere.
+
+## FINAL REPORT (text, at the end of your session)
+Report: main.ts byte count + line count, entry.txt character count, your theme number + name in one line, verification result (local run OK, entry.txt chars, one line, specific date present, theme keyword present), and the commit sha.
+
+Commit message: "Add doomsday prediction prompt"
+Lalu commit langsung ke main.

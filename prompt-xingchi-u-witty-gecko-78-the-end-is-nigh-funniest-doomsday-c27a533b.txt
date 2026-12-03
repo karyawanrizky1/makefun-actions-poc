@@ -65,7 +65,4 @@ IMPORTANT: the entry needs at least 5 assistant turns that carry text (not tool-
 - Do NOT modify the kit. The entry is main.ts. Do not put hard assertions of dev numbers anywhere.
 
 ## FINAL REPORT (text, at the end of your session)
-Report: main.ts byte count + line count, entry.txt character count, your theme number + name in one line, verification result (local run OK, entry.txt chars, one line, specific date present, theme keyword present), and the commit sha.
-
-Commit message: "Add doomsday prediction prompt"
-Lalu commit langsung ke main.
+Report: main.ts byte count + line count, entry.txt character count, your theme number + name in one line, verification result (local run OK, entry.txt chars, one line, specific date present, theme  keyword present), and the commit sha.

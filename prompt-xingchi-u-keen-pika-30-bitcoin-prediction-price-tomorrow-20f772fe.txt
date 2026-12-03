@@ -65,6 +65,3 @@ IMPORTANT: the entry needs at least 5 assistant turns that carry text (not tool-
 - SIZE vs STYLE: expanded style costs bytes, and the cap is 4,096 — so use SHORT identifiers (1-2 characters), NO comments, NO blank lines inside functions, and the smallest program that still writes the forecast. But NEVER join statements with `;` and NEVER write minified code: one statement per line, always.
 - MINIMUM line counts (run `wc -l` on every authored file before finishing; if any file is below its minimum, rewrite it expanded via your file-editing tool BEFORE proceeding): main.ts >= 40 lines.
 - NEVER read a file you are about to write. NEVER read main.ts or LICENSE before writing them.
-
-Commit message: "Add bitcoin prediction prompt"
-Lalu commit langsung ke main.

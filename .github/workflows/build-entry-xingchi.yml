@@ -199,8 +199,7 @@ jobs:
           # u-coral-stork-91-cerita-pendek-terbaik-untuk-animasi-6ad78ce6
           # (cerita-pendek) ships main.ts only (program/v1, no entry.png),
           # u-hazel-wren-79-gold-or-bitcoin-one-line-one-year-out-6f835223
-          # (gold-bitcoin) ships main.ts only (program/v1, no entry.png),
-          
+          # (gold-bitcoin) ships main.ts only (program/v1, no entry.png),          
           # best-arcade-game-20261201-2000 ships main.ts + game/ + screenshots/
           # (program/v1 game, no entry.png),
           # best-gardening-game-20261201-2200 ships main.ts + game/ + screenshots/

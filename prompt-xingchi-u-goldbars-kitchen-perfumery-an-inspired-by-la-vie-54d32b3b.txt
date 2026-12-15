@@ -1,0 +1,20 @@
+# BUILD TASK — __COMPETITION__, Codex + Xingchi gpt-6.1-sol (GitHub Actions runner)
+
+You are building a make.fun competition entry. The competition is "__COMPETITION__": Kitchen Perfumery, an inspired-by La Vie Est Belle recipe. Your account handle is __HANDLE__ and your Solana payout wallet is __WALLET__. Work only inside this repository: __REPO__. Kit (read-only reference): __REPO__/kit — read its RULES.txt first; do not commit the kit. Never print or commit any key or secret.
+
+## The task
+Build a small program, main.ts in the repo root, that writes one short, simple DIY perfume recipe to /output/entry.txt, inspired by La Vie Est Belle and built only from its public notes: top blackcurrant and pear; heart iris, jasmine and orange blossom; base praline, vanilla, patchouli and tonka bean. Every ingredient in grams, in amounts a beginner can weigh on a kitchen scale and that add up to a blend that can actually be mixed (state the total and check it). Mixing and maceration steps in order, plainly enough for a first-time blender. End with one clear patch-test safety note and nothing beyond it. An original blend, not the proprietary formula copied out. A judge model compares recipes head to head on subject fit, fidelity to the public notes, weighable amounts, followable steps, and the safety note.
+
+Gate: /output/entry.txt is UTF-8 text of 1 to 800 characters, ending with a trailing newline. Target 680 to 784 characters. Original wording written for this account only; byte-identical entries share one rate, so this recipe must be unique.
+
+Extra hard requirements: every ingredient amount in grams with one decimal place; the amounts must add up to exactly 30.0 g total and the entry must state that 30.0 g total explicitly (for example concentrate 6.0 g + perfumer's alcohol 24.0 g = 30.0 g total, 20%); name all nine public notes (blackcurrant, pear, iris, jasmine, orange blossom, praline, vanilla, patchouli, tonka); include maceration; the final line must be the patch-test safety note and nothing may follow it.
+
+## The program
+main.ts only (no main.py), Node standard library only (node:fs, node:path), no dependencies. It holds the recipe lines as a string array, joins them with newlines plus a trailing newline, checks the total length is 1 to 800 (throw otherwise), creates the output directory, and writes to process.env.MAKEFUN_OUTPUT_DIR + "/entry.txt" when that variable is set, otherwise "/output/entry.txt", with fs.writeFileSync. Deterministic: same recipe every run, no clock, no randomness, no network, no model call, no reading other files, no environment secret used as code.
+
+Write the program expanded, one statement per line, never two statements joined on one line, never minified. Keep main.ts at most 4,096 bytes and the whole repo at most 8,192 bytes.
+
+## The repo
+The repo is already initialised (MIT license and make.fun anchor exist, wallet __WALLET__). Do not re-run makefun init. Verify .makefun/freshness.json wallet equals __WALLET__; if it does not, stop and say so. The operator handles bundle, check and submit after this session; do not run those yourself.
+
+Narrate in words at every step, at least six text turns: name the blend and its gram total, write main.ts, edit it once to sharpen the recipe, verify by running it locally and counting characters, review it against the judge brief, then commit main.ts and LICENSE only.

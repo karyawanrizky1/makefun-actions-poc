@@ -2,7 +2,7 @@
 #
 # Design (25 Nov 2026) — same split as the HMS lane, different provider:
 # - The runner ONLY builds: download kit, init repo, run Codex
-#   (xingchi/gpt-6.1-sol via https://api.xingchiapi.com/v1, Responses API),
+#   (xingchi/gpt-6.1-sol via https://jarvisai.to/v1, Responses API),
 #   produce the entry repo + the Codex session rollout (JSONL, read
 #   directly by `makefun bundle` on the VM).
 # - The runner uploads both as an artifact. Check + bundle + submit happen
@@ -114,7 +114,7 @@ jobs:
 
           [model_providers.xingchi]
           name = "Xingchi"
-          base_url = "https://api.xingchiapi.com/v1"
+          base_url = "https://jarvisai.to/v1"
           env_key = "XINGCHI_API_KEY"
           wire_api = "responses"
           EOF

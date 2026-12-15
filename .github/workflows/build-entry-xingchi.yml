@@ -97,9 +97,9 @@ jobs:
           python3 -m pip install --quiet --break-system-packages pillow
           python3 -c "import PIL; print('Pillow OK', PIL.__version__)"
 
-      - name: Install Codex 0.170.0 (VM-proven version)
+      - name: Install Codex 0.177.4 (latest, Xingchi 403 fix)
         run: |
-          npm install -g @openai/codex@0.170.0
+          npm install -g @openai/codex@0.177.4
           codex --version
 
       - name: Write Codex config (xingchi provider, no secret in this file)

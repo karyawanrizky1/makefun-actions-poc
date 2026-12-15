@@ -144,10 +144,10 @@ jobs:
           XINGCHI_API_KEY_20: ${{ secrets.XINGCHI_API_KEY_20 }}
         run: |
           set -euo pipefail
-          KEY_VAR="XINGCHI_API_KEY_${KEY_SLOT}"
+          KEY_VAR="XINGCHI_API_KEY_1" # JarvisAI: all slots share the slot-1 secret
           KEY="${!KEY_VAR:-}"
           if [ -z "$KEY" ]; then
-            echo "XINGCHI_API_KEY_${KEY_SLOT} repo secret is not set. Add it under Settings > Secrets and variables > Actions, then re-run."
+            echo "XINGCHI_API_KEY_1 repo secret is not set. Add it under Settings > Secrets and variables > Actions, then re-run."
             exit 1
           fi
           echo "XINGCHI_API_KEY=$KEY" >> "$GITHUB_ENV"

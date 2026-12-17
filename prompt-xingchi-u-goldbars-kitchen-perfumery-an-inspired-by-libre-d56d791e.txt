@@ -1,0 +1,18 @@
+# BUILD TASK — __COMPETITION__
+
+You are building a make.fun competition entry. The competition is "__COMPETITION__": Kitchen Perfumery: An Inspired-by Libre Recipe. Your account handle is __HANDLE__ and your Solana payout wallet is __WALLET__. Work only inside this repository: __REPO__. Never print or commit any key or secret.
+
+## The task
+Build a small program, main.ts in the repo root, that writes ONE short line to /output/entry.txt: one short simple DIY perfume recipe inspired by Libre public notes for a single small bottle, every ingredient in grams, simple mixing and maceration steps, one patch-test safety note as the last line. The line must work on its own and land on the first read. A judge model compares lines head to head: funny first, then holding to the notes (top lavender, mandarin, blackcurrant, petitgrain; heart lavender, orange blossom, jasmine; base musk, vanilla, cedar, ambergris), clear gram amounts that sum exactly, and beginner clarity. Original inspired-by interpretation, never the proprietary formula.
+
+Gate: /output/entry.txt is UTF-8 text of 1 to 800 characters, several short lines, trailing newline allowed. Target 680 to 784 characters. Concentrate 6.0 g + perfumer alcohol 24.0 g = 30.0 g total. Original phrasing written for this account only; byte-identical entries share one rate, so this line must be unique.
+
+## The program
+main.ts only (no main.py), Node standard library only (node:fs, node:path), no dependencies. It holds the line as one string constant, checks its length is 1 to 800 (throw otherwise), creates the output directory, and writes to process.env.MAKEFUN_OUTPUT_DIR + "/entry.txt" when that variable is set, otherwise "/output/entry.txt", with fs.writeFileSync and no trailing newline. Deterministic: same line every run, no clock, no randomness, no network, no model call, no reading other files, no environment secret used as code.
+
+Write the program expanded, one statement per line, never two statements joined on one line, never minified. Keep main.ts at most 4,096 bytes and the whole repo at most 8,192 bytes.
+
+## The repo
+The repo is already initialised (MIT license and make.fun anchor exist, wallet __WALLET__). Do not re-run makefun init. Verify .makefun/freshness.json wallet equals __WALLET__; if it does not, stop and say so. The operator handles bundle, check and submit after this session; do not run those yourself.
+
+Narrate in words at every step, at least six text turns: name the recipe and its note balance, write main.ts, edit it once to sharpen the line, verify by running it locally and counting characters, review the line against the judge brief, then commit main.ts and LICENSE only.

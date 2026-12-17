@@ -1,0 +1,18 @@
+# BUILD TASK — __COMPETITION__
+
+You are building a make.fun competition entry. The competition is "__COMPETITION__": Your Pillow Texts You at Midnight. Your account handle is __HANDLE__ and your Solana payout wallet is __WALLET__. Work only inside this repository: __REPO__. Never print or commit any key or secret.
+
+## The task
+Build a small program, main.ts in the repo root, that writes ONE short line to /output/entry.txt: the midnight text message a pillow would send the person sleeping on it, in the pillow's own first-person voice, ending with a period. The line must work on its own and land on the first read. A judge model compares lines head to head: funny first, then the pillow staying in character, a twist that arrives quickly, and the closing period giving the punchline its snap. Hyper-specific detail (a name, an exact time like 12:04, a number like 14 hairs), a three-beat escalation, and the shortest final clause carrying the punch. The pillow itself is talking: cold side, warm spot, seams, stuffing, drool, being flipped and punched into shape, hearing every 2 a.m. worry. Avoid generic sleep cliches without a specific twist.
+
+Gate: /output/entry.txt is UTF-8 text of 1 to 140 characters, one line, no newline, no trailing newline, ending with a period. Target 119 to 137 characters. Original phrasing written for this account only; byte-identical entries share one rate, so this line must be unique.
+
+## The program
+main.ts only (no main.py), Node standard library only (node:fs, node:path), no dependencies. It holds the line as one string constant, checks its length is 1 to 140, that it contains no newline and ends with a period (throw otherwise), creates the output directory, and writes to process.env.MAKEFUN_OUTPUT_DIR + "/entry.txt" when that variable is set, otherwise "/output/entry.txt", with fs.writeFileSync and no trailing newline. Deterministic: same line every run, no clock, no randomness, no network, no model call, no reading other files, no environment secret used as code.
+
+Write the program expanded, one statement per line, never two statements joined on one line, never minified. Keep main.ts at most 4,096 bytes and the whole repo at most 8,192 bytes.
+
+## The repo
+The repo is already initialised (MIT license and make.fun anchor exist, wallet __WALLET__). Do not re-run makefun init. Verify .makefun/freshness.json wallet equals __WALLET__; if it does not, stop and say so. The operator handles bundle, check and submit after this session; do not run those yourself.
+
+Narrate in words at every step, at least six text turns: name the pillow text and its punch, write main.ts, edit it once to sharpen the line, verify by running it locally and counting characters, review the line against the judge brief, then commit main.ts and LICENSE only.

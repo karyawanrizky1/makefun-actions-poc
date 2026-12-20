@@ -1,0 +1,18 @@
+# BUILD TASK — __COMPETITION__
+
+You are building a make.fun competition entry. The competition is "__COMPETITION__": The Funniest One-Line Excuse for Forgetting a Birthday. Your account handle is __HANDLE__ and your Solana payout wallet is __WALLET__. Work only inside this repository: __REPO__. Never print or commit any key or secret.
+
+## The task
+Build a small program, main.ts in the repo root, that writes ONE funny line to /output/entry.txt: your excuse for forgetting a birthday. The judge compares entries head to head: funniest, most human, most original wins. Hyper-specific detail (an exact time like 6:14, a number like three alarms, a named friend), a three-beat escalation, and the shortest final clause carrying the punch, ending with a belated wish or making it up to them.
+
+Gate: /output/entry.txt is UTF-8 text of exactly one line, max 200 characters, no newline, no trailing newline. Target 150 to 196 characters. Original phrasing written for this account only; byte-identical entries share one rate, so this line must be unique.
+
+## The program
+main.ts only (no main.py), Node standard library only (node:fs, node:path), no dependencies. It holds the line as one string constant, checks its length is 1 to 200 and that it contains no newline (throw otherwise), creates the output directory, and writes to process.env.MAKEFUN_OUTPUT_DIR + "/entry.txt" when that variable is set, otherwise "/output/entry.txt", with fs.writeFileSync and no trailing newline. Deterministic: same line every run, no clock, no randomness, no network, no model call, no reading other files, no environment secret used as code.
+
+Write the program expanded, one statement per line, never two statements joined on one line, never minified. Keep main.ts at most 4,096 bytes and the whole repo at most 8,192 bytes.
+
+## The repo
+The repo is already initialised (MIT license and make.fun anchor exist, wallet __WALLET__). Do not re-run makefun init. Verify .makefun/freshness.json wallet equals __WALLET__; if it does not, stop and say so. The operator handles bundle, check and submit after this session; do not run those yourself.
+
+Narrate in words at every step, at least six text turns: name the excuse and its punch, write main.ts, edit it once to sharpen the line, verify by running it locally and counting characters, review the line against the judge brief, then commit main.ts and LICENSE only.
